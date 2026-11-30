@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fenda do Biquíni - Portal Oficial do Fundo do Mar</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bolhas" id="container-bolhas"></div>
+
+    <nav class="navbar">
+        <div class="logo">🍍 Fenda do Biquíni</div>
+        <ul class="nav-links">
+            <li><a href="#moradores">Moradores</a></li>
+            <li><a href="#siri-cascudo">Siri Cascudo</a></li>
+            <li><a href="#lugares">Mapa</a></li>
+            <li><a href="#minijogo">Caça às Águas-Vivas</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>🌊 Bem-vindo ao Fundo do Mar! 🧽</h1>
+        <p>Você está pronto, criança? Estamos prontos, capitão!</p>
+        <button id="btn-frase" class="btn-destaque">🎲 Ouvir uma frase clássica</button>
+        <div id="caixa-frase" class="caixa-frase oculto"></div>
+    </header>
+
+    <main>
+        <!-- Seção de Moradores -->
+        <section id="moradores">
+            <h2>Moradores da Vizinhança</h2>
+            <div class="filtros">
+                <button class="btn-filtro ativo" data-filtro="todos">Todos</button>
+                <button class="btn-filtro" data-filtro="vizinhos">Rua da Concha</button>
+                <button class="btn-filtro" data-filtro="trabalho">Siri Cascudo</button>
+            </div>
+
+            <div class="cards-container">
+                <div class="card bob" data-categoria="vizinhos trabalho">
+                    <div class="emoji">🧽</div>
+                    <h3>Bob Esponja</h3>
+                    <p><strong>Casa:</strong> Um abacaxi.</p>
+                    <p><strong>Hobby:</strong> Caçar águas-vivas e fazer bolhas de sabão.</p>
+                </div>
+
+                <div class="card patrick" data-categoria="vizinhos">
+                    <div class="emoji">⭐</div>
+                    <h3>Patrick Estrela</h3>
+                    <p><strong>Casa:</strong> Debaixo de uma pedra.</p>
+                    <p><strong>Hobby:</strong> Dormir, comer e ser o melhor amigo do Bob.</p>
+                </div>
+
+                <div class="card lula" data-categoria="vizinhos trabalho">
+                    <div class="emoji">🦑</div>
+                    <h3>Lula Molusco</h3>
+                    <p><strong>Casa:</strong> Estátua da Ilha de Páscoa.</p>
+                    <p><strong>Hobby:</strong> Tocar clarinete e reclamar dos vizinhos.</p>
+                </div>
+
+                <div class="card sirigueijo" data-categoria="trabalho">
+                    <div class="emoji">🦀</div>
+                    <h3>Seu Sirigueijo</h3>
+                    <p><strong>Casa:</strong> Uma âncora gigante.</p>
+                    <p><strong>Hobby:</strong> Contar moedas e proteger a fórmula secreta.</p>
+                </div>
+
+                <div class="card sandy" data-categoria="vizinhos">
+                    <div class="emoji">🐿️</div>
+                    <h3>Sandy Bochechas</h3>
+                    <p><strong>Casa:</strong> Domo de vidro com ar.</p>
+                    <p><strong>Hobby:</strong> Karatê e invenções científicas.</p>
+                </div>
+
+                <div class="card gary" data-categoria="vizinhos">
+                    <div class="emoji">🐌</div>
+                    <h3>Gary</h3>
+                    <p><strong>Casa:</strong> O abacaxi (junto com o Bob).</p>
+                    <p><strong>Hobby:</strong> Miar ("Miau") e ler livros inteligentes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção do Siri Cascudo -->
+        <section id="siri-cascudo">
+            <h2>🍔 Cardápio do Siri Cascudo</h2>
+            <p class="subtitulo">Atenção Plankton: a fórmula secreta está trancada no cofre!</p>
+            <div class="cardapio-grid">
+                <div class="item-menu">
+                    <span>Hambúrguer de Siri</span>
+                    <span class="preco">💲 2,00</span>
+                </div>
+                <div class="item-menu">
+                    <span>Hambúrguer de Siri Duplo</span>
+                    <span class="preco">💲 3,00</span>
+                </div>
+                <div class="item-menu">
+                    <span>Fritas de Algas</span>
+                    <span class="preco">💲 1,50</span>
+                </div>
+                <div class="item-menu">
+                    <span>Refrigerante de Alga Marinha</span>
+                    <span class="preco">💲 1,25</span>
+                </div>
+            </div>
+            <div class="cofre-box">
+                <button id="btn-formula" class="btn-perigo">🔒 Tentar roubar a Fórmula Secreta</button>
+                <p id="aviso-formula"></p>
+            </div>
+        </section>
+
+        <!-- Seção de Lugares -->
+        <section id="lugares">
+            <h2>🗺️ Pontos Turísticos</h2>
+            <div class="lugares-lista">
+                <div class="lugar-item">
+                    <h3>🪼 Campo de Águas-Vivas</h3>
+                    <p>Uma enorme campina subaquática cheia de águas-vivas que produzem uma geleia deliciosa.</p>
+                </div>
+                <div class="lugar-item">
+                    <h3>🏖️ Lagoa Goo</h3>
+                    <p>A praia favorita dos moradores, onde o Larry Lagosta trabalha como salva-vidas.</p>
+                </div>
+                <div class="lugar-item">
+                    <h3>🪣 Balde de Lixo</h3>
+                    <p>O restaurante vazio do Plankton e sua esposa computador, Karen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Minijogo -->
+        <section id="minijogo">
+            <h2>🪼 Minijogo: Caça às Águas-Vivas!</h2>
+            <p class="subtitulo">Clique nas águas-vivas antes que elas fujam! Você tem 15 segundos.</p>
+            <div class="painel-jogo">
+                <span>Pontos: <strong id="placar">0</strong></span>
+                <span>Tempo: <strong id="tempo">15</strong>s</span>
+                <button id="btn-iniciar-jogo" class="btn-destaque">Começar Caçada!</button>
+            </div>
+            <div id="arena-jogo" class="arena-jogo">
+                <p class="texto-arena">Clique em "Começar Caçada!" para jogar</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Criado nas profundezas do Oceano Pacífico 🌊 | Hospedado no GitHub Pages</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

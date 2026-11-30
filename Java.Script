@@ -1,0 +1,164 @@
+// 1. Gerar bolhas animadas no fundo da tela
+const containerBolhas = document.getElementById('container-bolhas');
+
+function criarBolha() {
+    const bolha = document.createElement('div');
+    bolha.classList.add('bolha-bg');
+    
+    const tamanho = Math.random() * 35 + 10; // entre 10px e 45px
+    bolha.style.width = `${tamanho}px`;
+    bolha.style.height = `${tamanho}px`;
+    bolha.style.left = `${Math.random() * 100}%`;
+    bolha.style.animationDuration = `${Math.random() * 6 + 5}s`;
+    
+    containerBolhas.appendChild(bolha);
+
+    setTimeout(() => {
+        bolha.remove();
+    }, 11000);
+}
+setInterval(criarBolha, 600);
+
+// 2. Gerador de Frases Clássicas
+const frases = [
+    '"Estou pronto! Estou pronto! Estou pronto!" — Bob Esponja',
+    '"A mente interna de Patrick é um enigma." — Patrick Estrela',
+    '"Eu odeio todo mundo." — Lula Molusco',
+    '"Dinheiro, dinheiro, dinheiro!" — Seu Sirigueijo',
+    '"Não sou um Sirigueijo!" — Patrick atendendo o telefone',
+    '"A melhor hora para usar um suéter listrado é o tempo todo!" — Bob Esponja',
+    '"Miau." — Gary, o Caracol'
+];
+
+const btnFrase = document.getElementById('btn-frase');
+const caixaFrase = document.getElementById('caixa-frase');
+
+btnFrase.addEventListener('click', () => {
+    const sorteada = frases[Math.floor(Math.random() * frases.length)];
+    caixaFrase.textContent = sorteada;
+    caixaFrase.classList.remove('oculto');
+});
+
+// 3. Filtro de Personagens
+const botoesFiltro = document.querySelectorAll('.btn-filtro');
+const cards = document.querySelectorAll('.card');
+
+botoesFiltro.forEach(botao => {
+    botao.addEventListener('click', () => {
+        botoesFiltro.forEach(b => b.classList.remove('ativo'));
+        botao.classList.add('ativo');
+
+        const filtro = botao.getAttribute('data-filtro');
+
+        cards.forEach(card => {
+            const categorias = card.getAttribute('data-categoria');
+            if (filtro === 'todos' || categorias.includes(filtro)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+});
+
+// 4. Segurança do Cofre do Siri Cascudo
+const btnFormula = document.getElementById('btn-formula');
+const avisoFormula = document.getElementById('aviso-formula');
+let tentativas = 0;
+
+btnFormula.addEventListener('click', () => {
+    tentativas++;
+    if (tentativas === 1) {
+        avisoFormula.textContent = "🚨 ALERTA! Plankton detectado! O Seu Sirigueijo trancou o cofre!";
+    } else if (tentativas === 2) {
+        avisoFormula.textContent = "🦀 Seu Sirigueijo: 'Tire suas mãos minúsculas da minha fórmula, Plankton!'";
+    } else {
+        avisoFormula.textContent = "💥 Você foi arremessado de volta para o Balde de Lixo!";
+        tentativas = 0;
+    }
+});
+
+// 5. Minijogo: Caça às Águas-Vivas
+const btnIniciarJogo = document.getElementById('btn-iniciar-jogo');
+const arenaJogo = document.getElementById('arena-jogo');
+const placarEl = document.getElementById('placar');
+const tempoEl = document.getElementById('tempo');
+
+let pontos = 0;
+let tempoRestante = 15;
+let jogoAtivo = false;
+let intervaloTempo;
+let intervaloAguaViva;
+
+btnIniciarJogo.addEventListener('click', iniciarJogo);
+
+function iniciarJogo() {
+    if (jogoAtivo) return;
+
+    jogoAtivo = true;
+    pontos = 0;
+    tempoRestante = 15;
+    placarEl.textContent = pontos;
+    tempoEl.textContent = tempoRestante;
+    arenaJogo.innerHTML = '';
+    btnIniciarJogo.disabled = true;
+
+    intervaloTempo = setInterval(() => {
+        tempoRestante--;
+        tempoEl.textContent = tempoRestante;
+
+        if (tempoRestante <= 0) {
+            finalizarJogo();
+        }
+    }, 1000);
+
+    intervaloAguaViva = setInterval(spawnarAguaViva, 750);
+}
+
+function spawnarAguaViva() {
+    if (!jogoAtivo) return;
+
+    const aguaViva = document.createElement('div');
+    aguaViva.classList.add('agua-viva');
+    aguaViva.textContent = '🪼';
+
+    const maxX = arenaJogo.clientWidth - 60;
+    const maxY = arenaJogo.clientHeight - 60;
+
+    aguaViva.style.left = `${Math.random() * maxX}px`;
+    aguaViva.style.top = `${Math.random() * maxY}px`;
+
+    aguaViva.addEventListener('click', () => {
+        if (!jogoAtivo) return;
+        pontos++;
+        placarEl.textContent = pontos;
+        aguaViva.textContent = '⚡'; // Efeito ao capturar
+        setTimeout(() => aguaViva.remove(), 150);
+    });
+
+    arenaJogo.appendChild(aguaViva);
+
+    setTimeout(() => {
+        if (aguaViva.parentElement) {
+            aguaViva.remove();
+        }
+    }, 1300);
+}
+
+function finalizarJogo() {
+    jogoAtivo = false;
+    clearInterval(intervaloTempo);
+    clearInterval(intervaloAguaViva);
+    btnIniciarJogo.disabled = false;
+
+    let mensagemFinal = `Fim de jogo! Você capturou ${pontos} águas-vivas!`;
+    if (pontos >= 15) {
+        mensagemFinal += " 🏆 Você é um mestre caçador igual ao Bob Esponja!";
+    } else if (pontos >= 8) {
+        mensagemFinal += " ⭐ Muito bom! O Patrick ficaria orgulhoso.";
+    } else {
+        mensagemFinal += " 🦑 Tente novamente para melhorar sua pontuação!";
+    }
+
+    arenaJogo.innerHTML = `<p class="texto-arena" style="font-size: 1.3rem; text-align: center; padding: 20px;">${mensagemFinal}</p>`;
+}
