@@ -3,152 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fenda do Biquíni - Portal Oficial do Fundo do Mar</title>
+    <title>Oceano & Fenda do Biquíni - Portal Acessível</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="bolhas" id="container-bolhas"></div>
+    <!-- Barra Superior de Acessibilidade -->
+    <div class="barra-acessibilidade" role="region" aria-label="Ferramentas de Acessibilidade">
+        <span>♿ Acessibilidade:</span>
+        <button id="btn-diminuir-fonte" aria-label="Diminuir tamanho do texto">A-</button>
+        <button id="btn-resetar-fonte" aria-label="Tamanho normal do texto">A</button>
+        <button id="btn-aumentar-fonte" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-contraste" aria-label="Ativar ou desativar alto contraste">🌓 Alto Contraste</button>
+        <button id="btn-ler-pagina" aria-label="Ouvir o conteúdo da página em voz alta">🔊 Ler Página</button>
+        <button id="btn-parar-leitura" aria-label="Parar leitura em voz alta" class="oculto">⏹️ Parar Áudio</button>
+    </div>
 
-    <nav class="navbar">
-        <div class="logo">🍍 Fenda do Biquíni</div>
+    <!-- Navegação Principal -->
+    <nav class="navbar" aria-label="Menu Principal">
+        <div class="logo">🌊 Oceano & Fenda do Biquíni</div>
         <ul class="nav-links">
-            <li><a href="#moradores">Moradores</a></li>
-            <li><a href="#siri-cascudo">Siri Cascudo</a></li>
-            <li><a href="#lugares">Mapa</a></li>
-            <li><a href="#minijogo">Caça às Águas-Vivas</a></li>
+            <li><a href="#introducao">Introdução</a></li>
+            <li><a href="#abertura">Abertura</a></li>
+            <li><a href="#oceano-real">O Oceano Real</a></li>
+            <li><a href="#jogos">Joguinhos</a></li>
         </ul>
     </nav>
 
-    <header>
-        <h1>🌊 Bem-vindo ao Fundo do Mar! 🧽</h1>
-        <p>Você está pronto, criança? Estamos prontos, capitão!</p>
-        <button id="btn-frase" class="btn-destaque">🎲 Ouvir uma frase clássica</button>
-        <div id="caixa-frase" class="caixa-frase oculto"></div>
+    <!-- Cabeçalho e Introdução -->
+    <header id="introducao">
+        <h1>🍍 Explorando o Oceano com o Bob Esponja! 🌊</h1>
+        <p class="intro-texto">
+            Você sabia que a Fenda do Biquíni é inspirada em um lugar real no Oceano Pacífico? 
+            Nesta página, você vai mergulhar nas profundezas do mar, relembrar a abertura clássica do desenho, 
+            descobrir como são os animais marinhos na vida real e se divertir com jogos acessíveis!
+        </p>
     </header>
 
-    <main>
-        <!-- Seção de Moradores -->
-        <section id="moradores">
-            <h2>Moradores da Vizinhança</h2>
-            <div class="filtros">
-                <button class="btn-filtro ativo" data-filtro="todos">Todos</button>
-                <button class="btn-filtro" data-filtro="vizinhos">Rua da Concha</button>
-                <button class="btn-filtro" data-filtro="trabalho">Siri Cascudo</button>
+    <main id="conteudo-principal">
+
+        <!-- Seção 1: Abertura Clássica Interativa -->
+        <section id="abertura" aria-labelledby="titulo-abertura">
+            <h2 id="titulo-abertura">🏴‍☠️ Abertura Clássica do Seriado</h2>
+            <p class="subtitulo">Clique no botão para iniciar o diálogo do Capitão Painty com legendas e áudio!</p>
+            
+            <div class="palco-abertura" role="region" aria-live="polite">
+                <div id="personagem-abertura" class="emoji-gigante" aria-hidden="true">🏴‍☠️</div>
+                <p id="legenda-abertura" class="legenda-abertura">Clique em "Iniciar Abertura" abaixo!</p>
             </div>
+
+            <div class="controles-centro">
+                <button id="btn-iniciar-abertura" class="btn-destaque">▶️ Iniciar Abertura</button>
+            </div>
+        </section>
+
+        <!-- Seção 2: O Oceano na Vida Real vs. Desenho -->
+        <section id="oceano-real" aria-labelledby="titulo-oceano">
+            <h2 id="titulo-oceano">🐠 O Oceano: Desenho vs. Vida Real</h2>
+            <p class="subtitulo">O criador do desenho, Stephen Hillenburg, era biólogo marinho!</p>
 
             <div class="cards-container">
-                <div class="card bob" data-categoria="vizinhos trabalho">
-                    <div class="emoji">🧽</div>
-                    <h3>Bob Esponja</h3>
-                    <p><strong>Casa:</strong> Um abacaxi.</p>
-                    <p><strong>Hobby:</strong> Caçar águas-vivas e fazer bolhas de sabão.</p>
+                <article class="card bob" tabindex="0">
+                    <div class="emoji" aria-hidden="true">🧽</div>
+                    <h3>Esponjas-do-Mar</h3>
+                    <p><strong>No desenho:</strong> Bob Esponja mora num abacaxi e frita hambúrgueres.</p>
+                    <p><strong>No oceano real:</strong> São animais aquáticos muito antigos que filtram a água do mar para se alimentar e não têm cérebro nem coração!</p>
+                </article>
+
+                <article class="card patrick" tabindex="0">
+                    <div class="emoji" aria-hidden="true">⭐</div>
+                    <h3>Estrelas-do-Mar</h3>
+                    <p><strong>No desenho:</strong> Patrick Estrela é o melhor amigo do Bob.</p>
+                    <p><strong>No oceano real:</strong> Elas não são peixes! Se perderem um braço, conseguem fazer crescer outro novinho no lugar.</p>
+                </article>
+
+                <article class="card lula" tabindex="0">
+                    <div class="emoji" aria-hidden="true">🐙</div>
+                    <h3>Polvos e Lulas</h3>
+                    <p><strong>No desenho:</strong> Lula Molusco tem 6 tentáculos e toca clarinete.</p>
+                    <p><strong>No oceano real:</strong> Polvos têm 8 braços, três corações e soltam tinta para escapar de predadores.</p>
+                </article>
+
+                <article class="card sirigueijo" tabindex="0">
+                    <div class="emoji" aria-hidden="true">🦀</div>
+                    <h3>Caranguejos e Siris</h3>
+                    <p><strong>No desenho:</strong> Seu Sirigueijo é o dono do Siri Cascudo.</p>
+                    <p><strong>No oceano real:</strong> Andam de lado por causa da posição de suas pernas e usam garras fortes para se defender.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção 3: Joguinhos Funcionais -->
+        <section id="jogos" aria-labelledby="titulo-jogos">
+            <h2 id="titulo-jogos">🎮 Joguinhos do Fundo do Mar</h2>
+
+            <!-- JOGO 1: Caça às Águas-Vivas -->
+            <div class="box-jogo">
+                <h3>Jogo 1: Caça às Águas-Vivas (Reflexo)</h3>
+                <p>Capture o máximo de águas-vivas (🪼) em 20 segundos! Evite clicar nas âncoras (⚓).</p>
+                
+                <div class="painel-jogo" role="status" aria-live="polite">
+                    <span>Pontos: <strong id="placar-j1">0</strong></span>
+                    <span>Tempo: <strong id="tempo-j1">20</strong>s</span>
+                    <button id="btn-start-j1" class="btn-destaque">▶️ Jogar Caça</button>
                 </div>
 
-                <div class="card patrick" data-categoria="vizinhos">
-                    <div class="emoji">⭐</div>
-                    <h3>Patrick Estrela</h3>
-                    <p><strong>Casa:</strong> Debaixo de uma pedra.</p>
-                    <p><strong>Hobby:</strong> Dormir, comer e ser o melhor amigo do Bob.</p>
+                <div id="arena-j1" class="arena-jogo" aria-label="Área do jogo Caça às Águas-Vivas">
+                    <p>Clique em "Jogar Caça" para começar!</p>
+                </div>
+            </div>
+
+            <!-- JOGO 2: Chapeiro do Siri Cascudo (Montar Hambúrguer) -->
+            <div class="box-jogo">
+                <h3>Jogo 2: Chapeiro do Siri Cascudo (Memória e Ordem)</h3>
+                <p>Monte o pedido exato do cliente clicando nos ingredientes na ordem certa!</p>
+
+                <div class="painel-jogo" role="status" aria-live="polite">
+                    <span>Pedidos Prontos: <strong id="placar-j2">0</strong></span>
+                    <button id="btn-novo-pedido" class="btn-destaque">🍔 Novo Pedido</button>
                 </div>
 
-                <div class="card lula" data-categoria="vizinhos trabalho">
-                    <div class="emoji">🦑</div>
-                    <h3>Lula Molusco</h3>
-                    <p><strong>Casa:</strong> Estátua da Ilha de Páscoa.</p>
-                    <p><strong>Hobby:</strong> Tocar clarinete e reclamar dos vizinhos.</p>
-                </div>
+                <div class="area-cozinha">
+                    <div class="pedido-box">
+                        <h4>📋 Pedido do Cliente:</h4>
+                        <p id="texto-pedido" class="destaque-pedido">Clique em "Novo Pedido" para abrir a cozinha!</p>
+                    </div>
 
-                <div class="card sirigueijo" data-categoria="trabalho">
-                    <div class="emoji">🦀</div>
-                    <h3>Seu Sirigueijo</h3>
-                    <p><strong>Casa:</strong> Uma âncora gigante.</p>
-                    <p><strong>Hobby:</strong> Contar moedas e proteger a fórmula secreta.</p>
-                </div>
+                    <div class="prato-box">
+                        <h4>🍽️ Seu Prato Atual:</h4>
+                        <p id="prato-atual" class="destaque-pedido">Vazio</p>
+                    </div>
 
-                <div class="card sandy" data-categoria="vizinhos">
-                    <div class="emoji">🐿️</div>
-                    <h3>Sandy Bochechas</h3>
-                    <p><strong>Casa:</strong> Domo de vidro com ar.</p>
-                    <p><strong>Hobby:</strong> Karatê e invenções científicas.</p>
-                </div>
-
-                <div class="card gary" data-categoria="vizinhos">
-                    <div class="emoji">🐌</div>
-                    <h3>Gary</h3>
-                    <p><strong>Casa:</strong> O abacaxi (junto com o Bob).</p>
-                    <p><strong>Hobby:</strong> Miar ("Miau") e ler livros inteligentes.</p>
+                    <div class="botoes-ingredientes" role="group" aria-label="Ingredientes disponíveis">
+                        <button class="btn-ingrediente" data-ing="🍞 Pão">🍞 Pão</button>
+                        <button class="btn-ingrediente" data-ing="🥩 Hambúrguer">🥩 Hambúrguer</button>
+                        <button class="btn-ingrediente" data-ing="🧀 Queijo">🧀 Queijo</button>
+                        <button class="btn-ingrediente" data-ing="🥬 Alface">🥬 Alface</button>
+                        <button class="btn-ingrediente" data-ing="🍅 Tomate">🍅 Tomate</button>
+                    </div>
+                    <p id="feedback-j2" class="feedback-jogo" role="alert"></p>
                 </div>
             </div>
         </section>
 
-        <!-- Seção do Siri Cascudo -->
-        <section id="siri-cascudo">
-            <h2>🍔 Cardápio do Siri Cascudo</h2>
-            <p class="subtitulo">Atenção Plankton: a fórmula secreta está trancada no cofre!</p>
-            <div class="cardapio-grid">
-                <div class="item-menu">
-                    <span>Hambúrguer de Siri</span>
-                    <span class="preco">💲 2,00</span>
-                </div>
-                <div class="item-menu">
-                    <span>Hambúrguer de Siri Duplo</span>
-                    <span class="preco">💲 3,00</span>
-                </div>
-                <div class="item-menu">
-                    <span>Fritas de Algas</span>
-                    <span class="preco">💲 1,50</span>
-                </div>
-                <div class="item-menu">
-                    <span>Refrigerante de Alga Marinha</span>
-                    <span class="preco">💲 1,25</span>
-                </div>
-            </div>
-            <div class="cofre-box">
-                <button id="btn-formula" class="btn-perigo">🔒 Tentar roubar a Fórmula Secreta</button>
-                <p id="aviso-formula"></p>
-            </div>
-        </section>
-
-        <!-- Seção de Lugares -->
-        <section id="lugares">
-            <h2>🗺️ Pontos Turísticos</h2>
-            <div class="lugares-lista">
-                <div class="lugar-item">
-                    <h3>🪼 Campo de Águas-Vivas</h3>
-                    <p>Uma enorme campina subaquática cheia de águas-vivas que produzem uma geleia deliciosa.</p>
-                </div>
-                <div class="lugar-item">
-                    <h3>🏖️ Lagoa Goo</h3>
-                    <p>A praia favorita dos moradores, onde o Larry Lagosta trabalha como salva-vidas.</p>
-                </div>
-                <div class="lugar-item">
-                    <h3>🪣 Balde de Lixo</h3>
-                    <p>O restaurante vazio do Plankton e sua esposa computador, Karen.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Seção de Minijogo -->
-        <section id="minijogo">
-            <h2>🪼 Minijogo: Caça às Águas-Vivas!</h2>
-            <p class="subtitulo">Clique nas águas-vivas antes que elas fujam! Você tem 15 segundos.</p>
-            <div class="painel-jogo">
-                <span>Pontos: <strong id="placar">0</strong></span>
-                <span>Tempo: <strong id="tempo">15</strong>s</span>
-                <button id="btn-iniciar-jogo" class="btn-destaque">Começar Caçada!</button>
-            </div>
-            <div id="arena-jogo" class="arena-jogo">
-                <p class="texto-arena">Clique em "Começar Caçada!" para jogar</p>
-            </div>
-        </section>
     </main>
 
     <footer>
-        <p>Criado nas profundezas do Oceano Pacífico 🌊 | Hospedado no GitHub Pages</p>
+        <p>Portal Educativo e Interativo do Oceano 🌊 | Acessível para todos</p>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Widget Oficial VLibras (Acessibilidade para Surdos) -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <!-- Scripts do Projeto -->
+    <script src="acessibilidade.js"></script>
+    <script src="jogos.js"></script>
 </body>
 </html>

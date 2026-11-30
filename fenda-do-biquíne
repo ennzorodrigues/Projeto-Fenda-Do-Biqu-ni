@@ -1,5 +1,6 @@
-fenda-do-biquini/
-├── index.html      (Estrutura completa da página)
-├── style.css       (Visual, cores, bolhas e responsividade)
-├── script.js       (Interatividade, minijogo e botões)
-└── README.md       (Arquivo oficial do GitHub explicando o projeto)
+oceano-fenda-do-biquini/
+├── index.html          (Estrutura, abertura, conteúdos do oceano e jogos)
+├── style.css           (Visual, animações, alto contraste e responsividade)
+├── acessibilidade.js   (Leitor de voz, VLibras, aumento/diminuição de fonte)
+├── jogos.js            (Lógica dos 2 jogos funcionais e abertura interativa)
+└── README.md           (Documentação do projeto para o GitHub)
