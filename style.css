@@ -15,10 +15,11 @@ html {
 
 body {
     font-family: 'Nunito', sans-serif;
-    background: linear-gradient(180deg, #0096c7 0%, #023e8a 60%, #03045e 100%);
+    background: linear-gradient(180deg, #0077b6 0%, #023e8a 35%, #03045e 75%, #010224 100%);
     color: #ffffff;
     min-height: 100vh;
-    line-height: 1.6;
+    line-height: 1.65;
+    overflow-x: hidden;
 }
 
 h1, h2, h3, h4, .logo {
@@ -26,15 +27,120 @@ h1, h2, h3, h4, .logo {
     letter-spacing: 0.5px;
 }
 
-/* Foco visível para navegação por teclado */
 button:focus, a:focus, [tabindex]:focus {
     outline: 4px solid #ffe600;
     outline-offset: 3px;
 }
 
-/* Barra de Acessibilidade */
+/* ==========================================
+   TELA DE ENTRADA IMERSIVA (PORTAL DE MERGULHO)
+   ========================================== */
+.tela-entrada {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at center, #0077b6 0%, #03045e 65%, #000814 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.tela-entrada.mergulhando {
+    opacity: 0;
+    transform: scale(1.15);
+    pointer-events: none;
+}
+
+.escotilha-submarino {
+    position: relative;
+    max-width: 680px;
+    width: 100%;
+    background: rgba(1, 18, 51, 0.85);
+    border: 6px solid #ffd166;
+    border-radius: 35px;
+    padding: 45px 30px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(0, 180, 216, 0.5), inset 0 0 30px rgba(0, 180, 216, 0.3);
+}
+
+.icone-submarino {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: flutuarSubmarino 3s ease-in-out infinite;
+}
+
+@keyframes flutuarSubmarino {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.badge-expedicao {
+    display: inline-block;
+    background: #00b4d8;
+    color: #03045e;
+    font-weight: 900;
+    font-size: 0.85rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.escotilha-submarino h1 {
+    font-size: 2.3rem;
+    color: #ffe600;
+    text-shadow: 2px 2px 0px #000;
+    margin-bottom: 15px;
+}
+
+.descricao-portal {
+    font-size: 1.1rem;
+    color: #caf0f8;
+    margin-bottom: 25px;
+}
+
+.status-submarino {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 12px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #90e0ef;
+}
+
+.btn-mergulhar {
+    background: linear-gradient(180deg, #ffe600 0%, #ffb703 100%);
+    color: #03045e;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    padding: 18px 36px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #d90429, 0 12px 25px rgba(255, 230, 0, 0.4);
+    transition: transform 0.2s;
+}
+
+.btn-mergulhar:hover {
+    transform: scale(1.06);
+}
+
+.site-oculto {
+    display: none;
+}
+
+/* ==========================================
+   BARRA DE ACESSIBILIDADE E NAVEGAÇÃO
+   ========================================== */
 .barra-acessibilidade {
-    background-color: #001233;
+    background-color: #000814;
     padding: 10px 5%;
     display: flex;
     flex-wrap: wrap;
@@ -51,7 +157,7 @@ button:focus, a:focus, [tabindex]:focus {
 
 .barra-acessibilidade button {
     background: #ffffff;
-    color: #001233;
+    color: #000814;
     border: none;
     padding: 6px 14px;
     border-radius: 8px;
@@ -64,26 +170,30 @@ button:focus, a:focus, [tabindex]:focus {
     background: #ffe600;
 }
 
-/* Navegação */
 .navbar {
-    background: rgba(3, 4, 94, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(1, 18, 51, 0.92);
+    backdrop-filter: blur(8px);
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 5%;
     flex-wrap: wrap;
     gap: 15px;
+    border-bottom: 2px solid rgba(255, 230, 0, 0.3);
 }
 
 .logo {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     color: #ffe600;
 }
 
 .nav-links {
     list-style: none;
     display: flex;
-    gap: 20px;
+    gap: 18px;
     flex-wrap: wrap;
 }
 
@@ -95,44 +205,79 @@ button:focus, a:focus, [tabindex]:focus {
 
 .nav-links a:hover {
     color: #ffe600;
-    text-decoration: underline;
 }
 
-/* Cabeçalho */
+/* ==========================================
+   INTRODUÇÃO E DADOS CIENTÍFICOS
+   ========================================== */
 header {
     text-align: center;
-    padding: 50px 20px;
-    max-width: 900px;
+    padding: 60px 20px 40px;
+    max-width: 980px;
     margin: 0 auto;
 }
 
-header h1 {
-    font-size: 2.5rem;
-    color: #ffe600;
-    text-shadow: 2px 2px 0px #000;
-    margin-bottom: 15px;
+.tag-ciencia {
+    background: rgba(0, 180, 216, 0.25);
+    border: 1px solid #90e0ef;
+    color: #90e0ef;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 900;
 }
 
-.intro-texto {
+header h1 {
+    font-size: 2.6rem;
+    color: #ffe600;
+    margin: 15px 0;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.lead {
     font-size: 1.15rem;
     background: rgba(0, 0, 0, 0.35);
-    padding: 20px;
-    border-radius: 15px;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 25px;
 }
 
-/* Seções */
+.dados-rapidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.dado-box {
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid #00b4d8;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.dado-box strong {
+    display: block;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: #ffe600;
+}
+
+/* ==========================================
+   SEÇÕES CIENTÍFICAS
+   ========================================== */
 main {
-    max-width: 1050px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 20px;
 }
 
 section {
-    background: rgba(255, 255, 255, 0.12);
-    padding: 30px;
-    border-radius: 20px;
-    margin-bottom: 40px;
-    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(5px);
+    padding: 35px;
+    border-radius: 22px;
+    margin-bottom: 45px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
 }
 
 section h2 {
@@ -144,10 +289,101 @@ section h2 {
 
 .subtitulo {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
+    color: #caf0f8;
 }
 
-/* Botões Gerais */
+/* Zonas Oceânicas (Degradê de profundidade real) */
+.tabela-zonas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.zona-card {
+    padding: 22px;
+    border-radius: 15px;
+    border-left: 8px solid #ffe600;
+}
+
+.zona-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.profundidade {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: 900;
+    color: #ffe600;
+}
+
+.zona-1 { background: rgba(0, 180, 216, 0.35); }
+.zona-2 { background: rgba(0, 119, 182, 0.45); }
+.zona-3 { background: rgba(2, 62, 138, 0.65); }
+.zona-4 { background: rgba(3, 4, 94, 0.8); }
+.zona-5 { background: rgba(1, 2, 36, 0.95); }
+
+/* Fichas de Biologia Marinha */
+.grid-biologia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.ficha-cientifica {
+    padding: 22px;
+    border-radius: 18px;
+    color: #111;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.35);
+}
+
+.ficha-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid rgba(0,0,0,0.15);
+    padding-bottom: 10px;
+}
+
+.emoji-ficha {
+    font-size: 2.6rem;
+}
+
+.ficha-cientifica h3 {
+    font-size: 1.25rem;
+}
+
+.bob { background-color: #fff01f; }
+.patrick { background-color: #ff8fa3; }
+.lula { background-color: #80ed99; }
+.sirigueijo { background-color: #ffccd5; }
+.agua-viva { background-color: #c77dff; color: #fff; }
+.plankton { background-color: #90e0ef; }
+
+/* Geografia */
+.artigo-geografia p {
+    margin-bottom: 15px;
+    font-size: 1.08rem;
+}
+
+.alerta-ecologico {
+    background: rgba(128, 237, 153, 0.2);
+    border: 2px solid #80ed99;
+    padding: 18px;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+/* ==========================================
+   JOGOS FUNCIONAIS
+   ========================================== */
 .btn-destaque {
     background-color: #ffe600;
     color: #03045e;
@@ -155,7 +391,7 @@ section h2 {
     padding: 12px 24px;
     border-radius: 25px;
     font-family: 'Fredoka One', cursive;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     cursor: pointer;
     box-shadow: 0 4px 0 #d90429;
 }
@@ -168,68 +404,8 @@ section h2 {
     display: none !important;
 }
 
-/* Abertura Clássica */
-.palco-abertura {
-    background: rgba(0, 0, 0, 0.45);
-    border: 3px solid #ffe600;
-    border-radius: 20px;
-    padding: 30px;
-    text-align: center;
-    min-height: 180px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.emoji-gigante {
-    font-size: 4rem;
-    margin-bottom: 10px;
-}
-
-.legenda-abertura {
-    font-size: 1.3rem;
-    font-weight: 900;
-    color: #ffe600;
-}
-
-.controles-centro {
-    text-align: center;
-}
-
-/* Cards Oceano Real */
-.cards-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    padding: 20px;
-    border-radius: 15px;
-    color: #111;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-}
-
-.card .emoji {
-    font-size: 2.5rem;
-    margin-bottom: 8px;
-}
-
-.card h3 {
-    margin-bottom: 10px;
-    font-size: 1.4rem;
-}
-
-.bob { background-color: #fff01f; }
-.patrick { background-color: #ff8fa3; }
-.lula { background-color: #80ed99; }
-.sirigueijo { background-color: #ffccd5; }
-
-/* Jogos */
 .box-jogo {
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.35);
     padding: 25px;
     border-radius: 18px;
     margin-bottom: 30px;
@@ -245,7 +421,7 @@ section h2 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.45);
     padding: 15px;
     border-radius: 12px;
     margin: 15px 0;
@@ -256,7 +432,7 @@ section h2 {
 .arena-jogo {
     position: relative;
     width: 100%;
-    height: 300px;
+    height: 310px;
     background: rgba(0, 180, 216, 0.2);
     border: 3px dashed #ffe600;
     border-radius: 15px;
@@ -268,7 +444,7 @@ section h2 {
 
 .alvo-jogo {
     position: absolute;
-    font-size: 2.8rem;
+    font-size: 2.7rem;
     background: none;
     border: none;
     cursor: pointer;
@@ -276,15 +452,14 @@ section h2 {
     padding: 5px;
 }
 
-/* Jogo 2 - Cozinha */
 .area-cozinha {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
     padding: 20px;
     border-radius: 15px;
 }
 
 .pedido-box, .prato-box {
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.45);
     padding: 12px;
     border-radius: 10px;
     margin-bottom: 12px;
@@ -324,26 +499,46 @@ section h2 {
     font-size: 1.1rem;
 }
 
+/* Bolhas animadas */
+.bolha-bg {
+    position: fixed;
+    bottom: -50px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    animation: subir linear infinite;
+}
+
+@keyframes subir {
+    0% { transform: translateY(0); opacity: 0.7; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
 footer {
     text-align: center;
     padding: 25px;
     background-color: #e9c46a;
     color: #3d2b1f;
     font-weight: 900;
+    border-top: 5px solid #f4a261;
 }
 
-/* =========================================
-   MODO ALTO CONTRASTE (ACESSIBILIDADE)
-   ========================================= */
-body.alto-contraste {
+/* ==========================================
+   MODO ALTO CONTRASTE
+   ========================================== */
+body.alto-contraste,
+body.alto-contraste .tela-entrada {
     background: #000000 !important;
-    color: #ffffff !important;
+    color: #ffff00 !important;
 }
 
 body.alto-contraste section,
 body.alto-contraste .box-jogo,
-body.alto-contraste .card,
-body.alto-contraste .palco-abertura,
+body.alto-contraste .ficha-cientifica,
+body.alto-contraste .zona-card,
+body.alto-contraste .dado-box,
+body.alto-contraste .escotilha-submarino,
 body.alto-contraste .navbar,
 body.alto-contraste footer {
     background: #000000 !important;
@@ -356,7 +551,8 @@ body.alto-contraste h1,
 body.alto-contraste h2,
 body.alto-contraste h3,
 body.alto-contraste p,
-body.alto-contraste span {
+body.alto-contraste span,
+body.alto-contraste small {
     color: #ffff00 !important;
 }
 

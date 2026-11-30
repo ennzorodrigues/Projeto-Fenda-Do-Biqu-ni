@@ -3,157 +3,297 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oceano & Fenda do Biquíni - Portal Acessível</title>
+    <title>Expedição Oceânica: Da Superfície à Fenda do Biquíni</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- Barra Superior de Acessibilidade -->
-    <div class="barra-acessibilidade" role="region" aria-label="Ferramentas de Acessibilidade">
-        <span>♿ Acessibilidade:</span>
-        <button id="btn-diminuir-fonte" aria-label="Diminuir tamanho do texto">A-</button>
-        <button id="btn-resetar-fonte" aria-label="Tamanho normal do texto">A</button>
-        <button id="btn-aumentar-fonte" aria-label="Aumentar tamanho do texto">A+</button>
-        <button id="btn-contraste" aria-label="Ativar ou desativar alto contraste">🌓 Alto Contraste</button>
-        <button id="btn-ler-pagina" aria-label="Ouvir o conteúdo da página em voz alta">🔊 Ler Página</button>
-        <button id="btn-parar-leitura" aria-label="Parar leitura em voz alta" class="oculto">⏹️ Parar Áudio</button>
+    <!-- ==========================================
+         TELA DE ENTRADA (PORTAL DE MERGULHO)
+         ========================================== -->
+    <div id="tela-entrada" class="tela-entrada" role="dialog" aria-modal="true" aria-labelledby="titulo-portal">
+        <div class="escotilha-submarino">
+            <div class="radar-anel"></div>
+            <div class="icone-submarino" aria-hidden="true">🚢🤿</div>
+            <span class="badge-expedicao">EXPEDIÇÃO OCEANOGRAFIA & CULTURA POP</span>
+            <h1 id="titulo-portal">MERGULHO NAS PROFUNDEZAS DO PACÍFICO</h1>
+            <p class="descricao-portal">
+                Prepare o traje de mergulho! Uma jornada científica pelas zonas do oceano, 
+                biologia marinha real e os segredos submarinos da Fenda do Biquíni.
+            </p>
+            <div class="status-submarino">
+                <span>🌡️ Temp: 4°C</span>
+                <span>🧭 Profundidade: 0m ➔ 11.000m</span>
+                <span>♿ 100% Acessível</span>
+            </div>
+            <button id="btn-mergulhar" class="btn-mergulhar">
+                🌊 INICIAR MERGULHO NO OCEANO
+            </button>
+        </div>
     </div>
 
-    <!-- Navegação Principal -->
-    <nav class="navbar" aria-label="Menu Principal">
-        <div class="logo">🌊 Oceano & Fenda do Biquíni</div>
-        <ul class="nav-links">
-            <li><a href="#introducao">Introdução</a></li>
-            <li><a href="#abertura">Abertura</a></li>
-            <li><a href="#oceano-real">O Oceano Real</a></li>
-            <li><a href="#jogos">Joguinhos</a></li>
-        </ul>
-    </nav>
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL DO SITE
+         ========================================== -->
+    <div id="site-principal" class="site-oculto">
+        
+        <div class="bolhas-bg" id="container-bolhas" aria-hidden="true"></div>
 
-    <!-- Cabeçalho e Introdução -->
-    <header id="introducao">
-        <h1>🍍 Explorando o Oceano com o Bob Esponja! 🌊</h1>
-        <p class="intro-texto">
-            Você sabia que a Fenda do Biquíni é inspirada em um lugar real no Oceano Pacífico? 
-            Nesta página, você vai mergulhar nas profundezas do mar, relembrar a abertura clássica do desenho, 
-            descobrir como são os animais marinhos na vida real e se divertir com jogos acessíveis!
-        </p>
-    </header>
+        <!-- Barra de Acessibilidade -->
+        <div class="barra-acessibilidade" role="region" aria-label="Ferramentas de Acessibilidade">
+            <span>♿ Acessibilidade:</span>
+            <button id="btn-diminuir-fonte" aria-label="Diminuir tamanho do texto">A-</button>
+            <button id="btn-resetar-fonte" aria-label="Tamanho normal do texto">A</button>
+            <button id="btn-aumentar-fonte" aria-label="Aumentar tamanho do texto">A+</button>
+            <button id="btn-contraste" aria-label="Ativar ou desativar modo alto contraste">🌓 Alto Contraste</button>
+            <button id="btn-ler-pagina" aria-label="Ouvir todo o conteúdo científico da página">🔊 Ouvir Pesquisa</button>
+            <button id="btn-parar-leitura" aria-label="Parar leitura em voz alta" class="oculto">⏹️ Parar Áudio</button>
+        </div>
 
-    <main id="conteudo-principal">
+        <!-- Navegação -->
+        <nav class="navbar" aria-label="Menu de Navegação">
+            <div class="logo">🌊 Instituto Oceanográfico Fenda do Biquíni</div>
+            <ul class="nav-links">
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#zonas-oceano">Zonas Oceânicas</a></li>
+                <li><a href="#biologia-marinha">Biologia Real</a></li>
+                <li><a href="#atol-bikini">Geografia</a></li>
+                <li><a href="#laboratorio-jogos">Laboratório & Jogos</a></li>
+            </ul>
+        </nav>
 
-        <!-- Seção 1: Abertura Clássica Interativa -->
-        <section id="abertura" aria-labelledby="titulo-abertura">
-            <h2 id="titulo-abertura">🏴‍☠️ Abertura Clássica do Seriado</h2>
-            <p class="subtitulo">Clique no botão para iniciar o diálogo do Capitão Painty com legendas e áudio!</p>
-            
-            <div class="palco-abertura" role="region" aria-live="polite">
-                <div id="personagem-abertura" class="emoji-gigante" aria-hidden="true">🏴‍☠️</div>
-                <p id="legenda-abertura" class="legenda-abertura">Clique em "Iniciar Abertura" abaixo!</p>
-            </div>
-
-            <div class="controles-centro">
-                <button id="btn-iniciar-abertura" class="btn-destaque">▶️ Iniciar Abertura</button>
-            </div>
-        </section>
-
-        <!-- Seção 2: O Oceano na Vida Real vs. Desenho -->
-        <section id="oceano-real" aria-labelledby="titulo-oceano">
-            <h2 id="titulo-oceano">🐠 O Oceano: Desenho vs. Vida Real</h2>
-            <p class="subtitulo">O criador do desenho, Stephen Hillenburg, era biólogo marinho!</p>
-
-            <div class="cards-container">
-                <article class="card bob" tabindex="0">
-                    <div class="emoji" aria-hidden="true">🧽</div>
-                    <h3>Esponjas-do-Mar</h3>
-                    <p><strong>No desenho:</strong> Bob Esponja mora num abacaxi e frita hambúrgueres.</p>
-                    <p><strong>No oceano real:</strong> São animais aquáticos muito antigos que filtram a água do mar para se alimentar e não têm cérebro nem coração!</p>
-                </article>
-
-                <article class="card patrick" tabindex="0">
-                    <div class="emoji" aria-hidden="true">⭐</div>
-                    <h3>Estrelas-do-Mar</h3>
-                    <p><strong>No desenho:</strong> Patrick Estrela é o melhor amigo do Bob.</p>
-                    <p><strong>No oceano real:</strong> Elas não são peixes! Se perderem um braço, conseguem fazer crescer outro novinho no lugar.</p>
-                </article>
-
-                <article class="card lula" tabindex="0">
-                    <div class="emoji" aria-hidden="true">🐙</div>
-                    <h3>Polvos e Lulas</h3>
-                    <p><strong>No desenho:</strong> Lula Molusco tem 6 tentáculos e toca clarinete.</p>
-                    <p><strong>No oceano real:</strong> Polvos têm 8 braços, três corações e soltam tinta para escapar de predadores.</p>
-                </article>
-
-                <article class="card sirigueijo" tabindex="0">
-                    <div class="emoji" aria-hidden="true">🦀</div>
-                    <h3>Caranguejos e Siris</h3>
-                    <p><strong>No desenho:</strong> Seu Sirigueijo é o dono do Siri Cascudo.</p>
-                    <p><strong>No oceano real:</strong> Andam de lado por causa da posição de suas pernas e usam garras fortes para se defender.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Seção 3: Joguinhos Funcionais -->
-        <section id="jogos" aria-labelledby="titulo-jogos">
-            <h2 id="titulo-jogos">🎮 Joguinhos do Fundo do Mar</h2>
-
-            <!-- JOGO 1: Caça às Águas-Vivas -->
-            <div class="box-jogo">
-                <h3>Jogo 1: Caça às Águas-Vivas (Reflexo)</h3>
-                <p>Capture o máximo de águas-vivas (🪼) em 20 segundos! Evite clicar nas âncoras (⚓).</p>
-                
-                <div class="painel-jogo" role="status" aria-live="polite">
-                    <span>Pontos: <strong id="placar-j1">0</strong></span>
-                    <span>Tempo: <strong id="tempo-j1">20</strong>s</span>
-                    <button id="btn-start-j1" class="btn-destaque">▶️ Jogar Caça</button>
+        <!-- Introdução Científica -->
+        <header id="introducao">
+            <span class="tag-ciencia">RELATÓRIO DE EXPEDIÇÃO MARINHA</span>
+            <h1>O Oceano Pacífico e os Segredos do Fundo do Mar</h1>
+            <p class="lead">
+                Os oceanos cobrem cerca de <strong>71% da superfície da Terra</strong> e contêm 97% de toda a água do planeta. 
+                Apesar de sua imensidão, mais de 80% do fundo oceânico permanece inexplorado e não mapeado pela ciência moderna.
+            </p>
+            <div class="dados-rapidos">
+                <div class="dado-box">
+                    <strong>3.688 m</strong>
+                    <span>Profundidade média dos oceanos</span>
                 </div>
-
-                <div id="arena-j1" class="arena-jogo" aria-label="Área do jogo Caça às Águas-Vivas">
-                    <p>Clique em "Jogar Caça" para começar!</p>
+                <div class="dado-box">
+                    <strong>10.984 m</strong>
+                    <span>Ponto mais fundo (Fossa das Marianas)</span>
+                </div>
+                <div class="dado-box">
+                    <strong>50% a 80%</strong>
+                    <span>Do oxigênio da Terra vem do mar</span>
                 </div>
             </div>
+        </header>
 
-            <!-- JOGO 2: Chapeiro do Siri Cascudo (Montar Hambúrguer) -->
-            <div class="box-jogo">
-                <h3>Jogo 2: Chapeiro do Siri Cascudo (Memória e Ordem)</h3>
-                <p>Monte o pedido exato do cliente clicando nos ingredientes na ordem certa!</p>
+        <main id="conteudo-cientifico">
 
-                <div class="painel-jogo" role="status" aria-live="polite">
-                    <span>Pedidos Prontos: <strong id="placar-j2">0</strong></span>
-                    <button id="btn-novo-pedido" class="btn-destaque">🍔 Novo Pedido</button>
-                </div>
+            <!-- Seção 1: As Camadas do Oceano -->
+            <section id="zonas-oceano" aria-labelledby="titulo-zonas">
+                <h2 id="titulo-zonas">🧭 As 5 Zonas de Profundidade do Oceano</h2>
+                <p class="subtitulo">À medida que mergulhamos, a luz solar desaparece, a temperatura cai e a pressão esmagadora aumenta.</p>
 
-                <div class="area-cozinha">
-                    <div class="pedido-box">
-                        <h4>📋 Pedido do Cliente:</h4>
-                        <p id="texto-pedido" class="destaque-pedido">Clique em "Novo Pedido" para abrir a cozinha!</p>
+                <div class="tabela-zonas">
+                    <div class="zona-card zona-1" tabindex="0">
+                        <div class="zona-header">
+                            <h3>1. Zona Epipelágica (Zona da Luz Solar)</h3>
+                            <span class="profundidade">0m – 200m</span>
+                        </div>
+                        <p>É onde ocorre a fotossíntese. Abriga os recifes de coral, algas marinhas, tartarugas, tubarões e a maioria dos peixes conhecidos. É nesta faixa iluminada que se inspira o ambiente colorido da Fenda do Biquíni.</p>
                     </div>
 
-                    <div class="prato-box">
-                        <h4>🍽️ Seu Prato Atual:</h4>
-                        <p id="prato-atual" class="destaque-pedido">Vazio</p>
+                    <div class="zona-card zona-2" tabindex="0">
+                        <div class="zona-header">
+                            <h3>2. Zona Mesopelágica (Zona Crepuscular)</h3>
+                            <span class="profundidade">200m – 1.000m</span>
+                        </div>
+                        <p>Apenas uma fração mínima de luz azul penetra aqui. Muitos organismos desenvolvem <strong>bioluminescência</strong> (capacidade de produzir luz própria) para atrair presas ou confundir predadores.</p>
                     </div>
 
-                    <div class="botoes-ingredientes" role="group" aria-label="Ingredientes disponíveis">
-                        <button class="btn-ingrediente" data-ing="🍞 Pão">🍞 Pão</button>
-                        <button class="btn-ingrediente" data-ing="🥩 Hambúrguer">🥩 Hambúrguer</button>
-                        <button class="btn-ingrediente" data-ing="🧀 Queijo">🧀 Queijo</button>
-                        <button class="btn-ingrediente" data-ing="🥬 Alface">🥬 Alface</button>
-                        <button class="btn-ingrediente" data-ing="🍅 Tomate">🍅 Tomate</button>
+                    <div class="zona-card zona-3" tabindex="0">
+                        <div class="zona-header">
+                            <h3>3. Zona Batipelágica (Zona da Meia-Noite)</h3>
+                            <span class="profundidade">1.000m – 4.000m</span>
+                        </div>
+                        <p>Escuridão absoluta. A temperatura gira em torno de 4°C e a pressão é centenas de vezes maior que na superfície. Aqui vivem lulas-gigantes, cachalotes mergulhadores e peixes-diabo.</p>
                     </div>
-                    <p id="feedback-j2" class="feedback-jogo" role="alert"></p>
+
+                    <div class="zona-card zona-4" tabindex="0">
+                        <div class="zona-header">
+                            <h3>4. Zona Abissopelágica (Zona Abissal)</h3>
+                            <span class="profundidade">4.000m – 6.000m</span>
+                        </div>
+                        <p>Planícies abissais geladas com água próxima ao ponto de congelamento (0°C a 3°C). Os animais possuem metabolismo extremamente lento e se alimentam da "neve marinha" (restos orgânicos que caem da superfície).</p>
+                    </div>
+
+                    <div class="zona-card zona-5" tabindex="0">
+                        <div class="zona-header">
+                            <h3>5. Zona Hadopelágica (Fossas Oceânicas)</h3>
+                            <span class="profundidade">6.000m – 11.000m</span>
+                        </div>
+                        <p>Localizada apenas nas profundas fendas tectônicas, como a Fossa das Marianas no Pacífico. A pressão ultrapassa 1.000 atmosferas — o equivalente a ter 50 aviões jumbo empilhados sobre uma pessoa.</p>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <!-- Seção 2: Pesquisa de Biologia Marinha -->
+            <section id="biologia-marinha" aria-labelledby="titulo-biologia">
+                <h2 id="titulo-biologia">🔬 Biologia Marinha: Da Ciência para a Animação</h2>
+                <p class="subtitulo">
+                    Criado pelo biólogo marinho <strong>Stephen Hillenburg</strong>, o universo de Bob Esponja utiliza espécies reais do ecossistema marinho. Veja a ficha científica de cada filo:
+                </p>
 
-    <footer>
-        <p>Portal Educativo e Interativo do Oceano 🌊 | Acessível para todos</p>
-    </footer>
+                <div class="grid-biologia">
+                    <article class="ficha-cientifica bob" tabindex="0">
+                        <div class="ficha-topo">
+                            <span class="emoji-ficha" aria-hidden="true">🧽</span>
+                            <div>
+                                <h3>Filo Porifera (Esponjas-do-Mar)</h3>
+                                <small>Nome Científico: <em>Aplysina fistularis</em></small>
+                            </div>
+                        </div>
+                        <p><strong>Fato Científico:</strong> As esponjas são os animais multicelulares mais antigos da Terra (existem há mais de 600 milhões de anos). Elas não possuem sistema nervoso, digestivo ou circulatório; bombeiam milhares de litros de água por dia através de seus poros para filtrar bactérias e plâncton.</p>
+                    </article>
 
-    <!-- Widget Oficial VLibras (Acessibilidade para Surdos) -->
+                    <article class="ficha-cientifica patrick" tabindex="0">
+                        <div class="ficha-topo">
+                            <span class="emoji-ficha" aria-hidden="true">⭐</span>
+                            <div>
+                                <h3>Classe Asteroidea (Estrelas-do-Mar)</h3>
+                                <small>Filo: <em>Echinodermata</em></small>
+                            </div>
+                        </div>
+                        <p><strong>Fato Científico:</strong> Possuem simetria radial e um sistema hidrovascular que funciona como bombas hidráulicas para mover centenas de pequenos pés ambulacrários. Têm alta capacidade de regeneração celular e digerem presas externamente projetando o próprio estômago.</p>
+                    </article>
+
+                    <article class="ficha-cientifica lula" tabindex="0">
+                        <div class="ficha-topo">
+                            <span class="emoji-ficha" aria-hidden="true">🐙</span>
+                            <div>
+                                <h3>Classe Cephalopoda (Polvos e Lulas)</h3>
+                                <small>Ordem: <em>Octopoda</em></small>
+                            </div>
+                        </div>
+                        <p><strong>Fato Científico:</strong> Embora chamado de "Lula", o personagem Lula Molusco tem cabeça arredondada como um polvo. Cefalópodes são os invertebrados mais inteligentes do oceano: possuem 3 corações, sangue azul (à base de cobre) e neurônios distribuídos pelos braços.</p>
+                    </article>
+
+                    <article class="ficha-cientifica sirigueijo" tabindex="0">
+                        <div class="ficha-topo">
+                            <span class="emoji-ficha" aria-hidden="true">🦀</span>
+                            <div>
+                                <h3>Infraordem Brachyura (Caranguejos)</h3>
+                                <small>Filo: <em>Arthropoda</em></small>
+                            </div>
+                        </div>
+                        <p><strong>Fato Científico:</strong> Crustáceos decápodes (10 patas) protegidos por um exoesqueleto rígido de quitina e carbonato de cálcio. Para crescer, precisam realizar a ecdise (troca de casca) e desempenham papel vital na reciclagem de nutrientes no assoalho oceânico.</p>
+                    </article>
+
+                    <article class="ficha-cientifica agua-viva" tabindex="0">
+                        <div class="ficha-topo">
+                            <span class="emoji-ficha" aria-hidden="true">🪼</span>
+                            <div>
+                                <h3>Filo Cnidaria (Águas-Vivas)</h3>
+                                <small>Classe: <em>Scyphozoa</em></small>
+                            </div>
+                        </div>
+                        <p><strong>Fato Científico:</strong> Compostas por cerca de 95% de água. Possuem células urticantes chamadas <em>cnidócitos</em> nos tentáculos que disparam microarpões com toxinas para paralisar pequenos peixes e crustáceos — inspiração para os "choques" das águas-vivas no desenho.</p>
+                    </article>
+
+                    <article class="ficha-cientifica plankton" tabindex="0">
+                        <div class="ficha-topo">
+                            <span class="emoji-ficha" aria-hidden="true">🦠</span>
+                            <div>
+                                <h3>Copépodes (Zooplâncton)</h3>
+                                <small>Subclasse: <em>Copepoda</em></small>
+                            </div>
+                        </div>
+                        <p><strong>Fato Científico:</strong> O personagem Plankton é inspirado nos copépodes microscópicos (1 a 2 mm) que possuem um único olho fotorreceptor central. Eles formam a maior biomassa animal dos oceanos e são a base fundamental de toda a cadeia alimentar marinha.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Seção 3: Geografia Real (Atol de Bikini e Ecossistemas) -->
+            <section id="atol-bikini" aria-labelledby="titulo-geografia">
+                <h2 id="titulo-geografia">🗺️ Geografia Marinha: O Atol de Bikini e os Corais</h2>
+                <div class="artigo-geografia">
+                    <p>
+                        O nome <strong>Fenda do Biquíni</strong> (<em>Bikini Bottom</em>) faz referência direta ao <strong>Atol de Bikini</strong>, 
+                        um recife de coral em formato de anel localizado nas Ilhas Marshall, no Oceano Pacífico Central.
+                    </p>
+                    <p>
+                        <strong>O que é um Atol?</strong> De acordo com a teoria formulada por Charles Darwin em 1842, um atol nasce quando uma 
+                        ilha vulcânica oceânica afunda lentamente ao longo de milhões de anos, enquanto os corais construtores de recifes crescem 
+                        para cima em direção à luz solar, formando uma lagoa azul-turquesa protegida no centro.
+                    </p>
+                    <div class="alerta-ecologico">
+                        <strong>🌱 Preservação Oceânica:</strong> Os recifes de coral ocupam menos de 1% do fundo do mar, mas abrigam cerca de 
+                        <strong>25% de toda a vida marinha</strong>. O aquecimento das águas e a poluição por microplásticos ameaçam esses ecossistemas vitais.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção 4: Laboratório Interativo (2 Jogos Funcionais) -->
+            <section id="laboratorio-jogos" aria-labelledby="titulo-jogos">
+                <h2 id="titulo-jogos">🎮 Laboratório Oceânico: Jogos Educativos</h2>
+
+                <!-- JOGO 1: Coleta Científica & Limpeza do Oceano -->
+                <div class="box-jogo">
+                    <h3>Experimento 1: Coleta no Campo de Águas-Vivas & Limpeza Marinha</h3>
+                    <p>Colete as águas-vivas para estudo (🪼 +1 pt) e recolha o lixo plástico do oceano (🧴 +2 pts). Cuidado com as âncoras de navio (⚓ -2 pts)!</p>
+                    
+                    <div class="painel-jogo" role="status" aria-live="polite">
+                        <span>Pontuação: <strong id="placar-j1">0</strong></span>
+                        <span>Tempo: <strong id="tempo-j1">25</strong>s</span>
+                        <button id="btn-start-j1" class="btn-destaque">▶️ Iniciar Expedição</button>
+                    </div>
+
+                    <div id="arena-j1" class="arena-jogo" aria-label="Área interativa do jogo de coleta marinha">
+                        <p>Clique em "Iniciar Expedição" para mergulhar na arena!</p>
+                    </div>
+                </div>
+
+                <!-- JOGO 2: Chapeiro do Siri Cascudo -->
+                <div class="box-jogo">
+                    <h3>Experimento 2: Cozinha Submarina do Siri Cascudo</h3>
+                    <p>Monte o pedido exato do cliente clicando nos ingredientes na sequência correta.</p>
+
+                    <div class="painel-jogo" role="status" aria-live="polite">
+                        <span>Pedidos Entregues: <strong id="placar-j2">0</strong></span>
+                        <button id="btn-novo-pedido" class="btn-destaque">🍔 Gerar Pedido</button>
+                    </div>
+
+                    <div class="area-cozinha">
+                        <div class="pedido-box">
+                            <h4>📋 Receita Solicitada:</h4>
+                            <p id="texto-pedido" class="destaque-pedido">Clique em "Gerar Pedido" para começar!</p>
+                        </div>
+
+                        <div class="prato-box">
+                            <h4>🍽️ Montagem Atual:</h4>
+                            <p id="prato-atual" class="destaque-pedido">Prato vazio</p>
+                        </div>
+
+                        <div class="botoes-ingredientes" role="group" aria-label="Ingredientes do hambúrguer">
+                            <button class="btn-ingrediente" data-ing="🍞 Pão">🍞 Pão</button>
+                            <button class="btn-ingrediente" data-ing="🥩 Hambúrguer">🥩 Hambúrguer</button>
+                            <button class="btn-ingrediente" data-ing="🧀 Queijo">🧀 Queijo</button>
+                            <button class="btn-ingrediente" data-ing="🥬 Alface">🥬 Alface</button>
+                            <button class="btn-ingrediente" data-ing="🍅 Tomate">🍅 Tomate</button>
+                        </div>
+                        <p id="feedback-j2" class="feedback-jogo" role="alert"></p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Instituto Oceanográfico Fenda do Biquíni 🌊 | Ciência Marinha, Cultura e Acessibilidade Universal</p>
+        </footer>
+    </div>
+
+    <!-- Widget Oficial VLibras (Acessibilidade para Surdos no GitHub Pages) -->
     <div vw class="enabled">
         <div vw-access-button class="active"></div>
         <div vw-plugin-wrapper>
@@ -167,6 +307,6 @@
 
     <!-- Scripts do Projeto -->
     <script src="acessibilidade.js"></script>
-    <script src="jogos.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

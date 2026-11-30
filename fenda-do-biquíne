@@ -1,6 +1,6 @@
-oceano-fenda-do-biquini/
-├── index.html          (Estrutura, abertura, conteúdos do oceano e jogos)
-├── style.css           (Visual, animações, alto contraste e responsividade)
-├── acessibilidade.js   (Leitor de voz, VLibras, aumento/diminuição de fonte)
-├── jogos.js            (Lógica dos 2 jogos funcionais e abertura interativa)
-└── README.md           (Documentação do projeto para o GitHub)
+expedicao-oceanica/
+├── index.html          (Estrutura completa, tela de entrada, pesquisa e jogos)
+├── style.css           (Visual submarino, zonas oceânicas e alto contraste)
+├── acessibilidade.js   (Aumento de fonte, alto contraste e leitura em voz alta)
+├── script.js           (Animação de mergulho, bolhas e os 2 jogos funcionais)
+└── README.md           (Documentação oficial para a capa do seu GitHub)
